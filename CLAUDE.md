@@ -289,8 +289,9 @@ Name, sponsor, amount display, deadline or cycle-status badge, category badges, 
 - No hardcoded user-facing strings. Every string comes from the i18n files.  
 - EN/ES toggle is visible in the header. Default is the browser language, falling back to English. The choice is saved to localStorage (language only).  
 - `<html lang>` updates when the language changes.  
-- If `translation_reviewed` is false, **fall back to the English summary** and show a small note saying so ("Este resumen aún no está traducido, así que se muestra en inglés."). Decided at Checkpoint 1, Open Decision 3: clear English beats unreviewed Spanish that might be wrong. This applies to the per-entry `summary` and `notes` text, not to the UI strings in `es.json`.  
-- **Spanish preview exception (Ian, Nov 19, 2026):** PR preview builds (built with `VITE_SPANISH_PREVIEW=true`; also `npm run dev`) show the EN/ES toggle and show unreviewed Spanish card text with a "Borrador: esta traducción aún no ha sido revisada." note, so the reviewer can read it on a phone. The live site keeps the toggle hidden and stays English only until Ian confirms the Spanish review is done; when Spanish launches there, the English-fallback rule above applies.  
+- **Unreviewed Spanish is shown (Ian, Nov 27, 2026; replaces the Checkpoint 1 English-fallback rule).** On a Spanish page, an entry's Spanish text is shown whenever `summary.es` is filled in, whether or not `translation_reviewed` is true. A card with `translation_reviewed: false` shows a small note: "Traducción en revisión — ¿ves un error? Avísanos", with "Avísanos" linking to Ian's feedback form (https://forms.gle/8bcxsvvMmJmQeHBJ7, new tab, `rel="noopener noreferrer"`). Only an entry with an empty `summary.es` falls back to English, with the note "Este resumen aún no está traducido, así que se muestra en inglés." This applies to the per-entry `summary`, `amount_display`, `requirements.other` and `notes` text, not to the UI strings in `es.json`.  
+- The EN/ES toggle is shown on every build, live site included. `ENGLISH_ONLY` in `src/main.js` is the off switch: set to `true`, it hides the toggle and renders English only.  
+- **Feedback link:** the footer shows "See an error? Let us know" / "¿Ves un error? Avísanos", linking to the same form in a new tab with `rel="noopener noreferrer"`. It is a plain outbound link only: no form embed, no scripts, and nothing is sent from the site.  
 - Spanish register is `tú` (Open Decision 9). Scholarship and sponsor names stay in English. FAFSA, TASFA, Pell (and similar acronyms) stay as-is, with a short Spanish explanation in parentheses on first use in each card. Translate only what the English says: eligibility and exclusion rules (citizenship, income caps, service obligations, GPA) must be exactly as strict in Spanish as in English.  
 - Test layouts with Spanish, which runs about 20–30% longer. Nothing may overflow or truncate badly.
 
@@ -427,7 +428,7 @@ AI chat · live scraping or auto-discovery · accounts or saved lists · essay h
 
 1. **Exact workshop date:** November 17, 2026.  
 2. **Custom domain, or the default Firebase URL for v1?** Default Firebase URL for now.  
-3. **Unreviewed Spanish summaries:** fall back to English, with a note saying the summary is only available in English. Reflected in section 5\.  
+3. **Unreviewed Spanish summaries:** ~~fall back to English~~ **Changed Nov 27, 2026:** show the unreviewed Spanish with a "Traducción en revisión — ¿ves un error? Avísanos" note linking to the feedback form. English fallback only when there is no Spanish text. Reflected in section 5\.  
 4. **Who is the Spanish reviewer?** Ian.  
 5. **Approve the starter tags for `fields_of_study` and `demographics`** — approved as listed in section 4, with `military_connected` added to `demographics`.  
 6. **Site name:** Paso a Paso.  

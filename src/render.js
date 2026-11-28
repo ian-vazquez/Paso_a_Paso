@@ -10,16 +10,23 @@
  *   - No category badges in v1. Categories are partly placeholders until the
  *     January filters, so they must not reach students yet.
  *   - Every card shows its official link and "Last verified: [date]".
- *   - Scholarship text (summary, amount, notes, requirement details) is shown
- *     in English unless translation_reviewed is true, with the
- *     t('card.summary_english_only') note when the page is in Spanish.
- *     Exception: PR preview builds show the unreviewed Spanish draft, marked
- *     with t('card.draft_translation') (see SPANISH_PREVIEW in i18n.js).
+ *   - On a Spanish page, scholarship text (summary, amount, notes, requirement
+ *     details) is shown in Spanish whenever the entry has a Spanish summary,
+ *     reviewed or not (Ian, Nov 27 2026). An unreviewed one carries the
+ *     "Traducción en revisión — ¿ves un error? Avísanos" note, linking to
+ *     Ian's feedback form. An entry with no Spanish summary falls back to
+ *     English with the t('card.summary_english_only') note.
  *   - Text goes in via textContent, not innerHTML — the data is Ian's, but this
  *     keeps a stray character in a scholarship name from ever becoming markup.
  */
 
-import { t, getLang, SPANISH_PREVIEW } from './i18n.js';
+import { t, getLang } from './i18n.js';
+
+/**
+ * Ian's Google Form for reporting mistakes. A plain outbound link only:
+ * nothing from the page is sent with it. Also used in the index.html footer.
+ */
+const REPORT_ERROR_URL = 'https://forms.gle/8bcxsvvMmJmQeHBJ7';
 
 /* ------------------------------------------------------------------ *
  * Small helpers
@@ -65,20 +72,16 @@ function formatGpa(gpa) {
 }
 
 /**
- * The language for an entry's own text. On the live site Spanish is used only
- * when Ian has approved the translation; otherwise everything falls back to
- * English. On a PR preview build (SPANISH_PREVIEW) an unreviewed draft is
- * shown too, so the reviewer can read it in place, and the card says it is a
- * draft (see isDraft).
+ * The language for an entry's own text: Spanish on a Spanish page when the
+ * entry has a Spanish summary (reviewed or not), otherwise English.
  */
 function entryLang(entry) {
   if (getLang() !== 'es') return 'en';
-  if (entry.translation_reviewed) return 'es';
-  return SPANISH_PREVIEW && entry.summary?.es?.trim() ? 'es' : 'en';
+  return entry.summary?.es?.trim() ? 'es' : 'en';
 }
 
-/** Showing Spanish that Ian has not reviewed yet (preview builds only). */
-function isDraft(entry) {
+/** Showing Spanish that Ian has not reviewed yet (gets the "under review" note). */
+function isInReview(entry) {
   return entryLang(entry) === 'es' && !entry.translation_reviewed;
 }
 
@@ -186,8 +189,16 @@ export function renderCard(entry, headingLevel) {
   if (pageLang === 'es' && textLang === 'en') {
     card.append(el('p', { className: 'card__note', text: t('card.summary_english_only') }));
   }
-  if (isDraft(entry)) {
-    card.append(el('p', { className: 'card__note', text: t('card.draft_translation') }));
+  if (isInReview(entry)) {
+    card.append(
+      el('p', { className: 'card__note' }, [
+        `${t('card.translation_in_review')} `,
+        el('a', { attrs: { href: REPORT_ERROR_URL, target: '_blank', rel: 'noopener noreferrer' } }, [
+          t('card.report_error'),
+          el('span', { className: 'visually-hidden', text: ` (${t('a11y.opens_new_tab')})` }),
+        ]),
+      ])
+    );
   }
   if (pageLang === 'es' && entry.application_language === 'en') {
     card.append(el('p', { className: 'card__note', text: t('card.application_in_english') }));

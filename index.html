@@ -39,12 +39,10 @@
           language is announced by screen readers via aria-pressed, and so it
           works with one tap on a phone.
 
-          Hidden on the live site, which stays English only until the Spanish
-          review is done (see ENGLISH_ONLY in src/main.js). PR preview builds
-          un-hide it from main.js. To launch Spanish, remove the hidden
-          attribute here and set ENGLISH_ONLY to false.
+          Shown on every build. To take Spanish off the site again, set
+          ENGLISH_ONLY to true in src/main.js, which hides this toggle.
         -->
-        <nav class="lang-toggle" aria-label="Language / Idioma" hidden>
+        <nav class="lang-toggle" aria-label="Language / Idioma">
           <button type="button" class="lang-toggle__btn" data-set-lang="en" lang="en">
             English
           </button>
@@ -74,6 +72,17 @@
 
     <footer class="site-footer">
       <p data-i18n="site.footer_note"></p>
+      <!--
+        A plain link to Ian's Google Form, nothing more: no embed, no script,
+        and nothing from this page is sent with it. The same URL is
+        REPORT_ERROR_URL in src/render.js (the per-card "under review" note).
+      -->
+      <p>
+        <a href="https://forms.gle/8bcxsvvMmJmQeHBJ7" target="_blank" rel="noopener noreferrer"
+          ><span data-i18n="site.report_error"></span
+          ><span class="visually-hidden"> (<span data-i18n="a11y.opens_new_tab"></span>)</span></a
+        >
+      </p>
       <p class="trust-line" data-i18n="site.trust_line"></p>
     </footer>
 
