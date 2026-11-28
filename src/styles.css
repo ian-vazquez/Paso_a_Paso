@@ -240,16 +240,32 @@ button {
 }
 
 .lang-toggle__btn {
-  /* 44px min height: comfortable one-thumb tap target on a phone. */
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  /* Visibly 34px tall so the 52px header has ~9px of air above and below.
+     The tap target is still 44px: see ::before. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: 0 var(--space-3);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
+}
+
+/* Invisible 5px extension above and below: a 44px-tall tap target
+   (WCAG 2.5.5) without making the button look bigger. Taps on it count as
+   taps on the button because it is part of the button. */
+.lang-toggle__btn::before {
+  content: '';
+  position: absolute;
+  /* Measured from inside the 1px border, so -6px = 5px past the visible
+     edge: 34 + 5 + 5 = 44px. */
+  inset: -6px -1px;
 }
 
 .lang-toggle__btn:first-child {
@@ -377,7 +393,7 @@ h2 {
 }
 
 .card__links a {
-  /* 44px tall tap target, same as the language toggle. */
+  /* 44px tall tap target (the language toggle reaches 44px via ::before). */
   min-height: 44px;
   display: inline-flex;
   align-items: center;
