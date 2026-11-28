@@ -38,6 +38,13 @@
 
   --radius: 8px;
   --measure: 40rem; /* comfortable reading width */
+  /* Sticky header height (one row; the 44px toggle plus a little air), plus
+     the iPhone notch inset. Anchors and headings land below it. */
+  --header-h: 3.25rem;
+  --header-offset: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  /* Side gutter that also clears the notch in landscape. */
+  --gutter-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+  --gutter-right: max(var(--space-4), env(safe-area-inset-right, 0px));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -136,28 +143,52 @@ a:hover {
  * Layout
  * ------------------------------------------------------------------ */
 
-.site-header,
 main,
 .site-footer {
   max-width: var(--measure);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  padding-inline: var(--gutter-left) var(--gutter-right);
 }
 
 main {
   padding-block: var(--space-6);
 }
 
+/* Anything the page can jump or scroll to lands below the sticky header:
+   section headings, anchor targets (e.g. the skip link's #main) and links
+   or buttons scrolled into view by Tab. */
+h1,
+h2,
+h3,
+h4,
+[id],
+a,
+button {
+  scroll-margin-top: calc(var(--header-offset) + var(--space-2));
+}
+
+/* Sticky header: one slim row, full-width solid band so cards never show
+   through, with a hairline and soft shadow so it reads as separate. */
 .site-header {
-  padding-block: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
 }
 
 .site-header__bar {
   display: flex;
-  flex-wrap: wrap; /* toggle drops below the brand on a narrow phone */
-  align-items: baseline;
+  flex-wrap: nowrap; /* always one row, even at 360px */
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--header-h);
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter-left) var(--gutter-right);
 }
 
 .site-footer {
@@ -174,8 +205,8 @@ main {
 .skip-link {
   position: absolute;
   left: var(--space-2);
-  top: var(--space-2);
-  z-index: 10;
+  top: calc(var(--space-2) + env(safe-area-inset-top, 0px));
+  z-index: 30; /* above the sticky header */
   padding: var(--space-2) var(--space-3);
   background: var(--surface);
   color: var(--text);
@@ -192,6 +223,8 @@ main {
   margin: 0;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .brand__name {
@@ -202,6 +235,7 @@ main {
 
 .lang-toggle {
   display: flex;
+  flex-shrink: 0;
   gap: var(--space-1);
 }
 
@@ -381,10 +415,9 @@ h2 {
     --measure: 92rem;
   }
 
-  .site-header,
-  main,
-  .site-footer {
-    padding-inline: var(--space-8);
+  :root {
+    --gutter-left: max(var(--space-8), env(safe-area-inset-left, 0px));
+    --gutter-right: max(var(--space-8), env(safe-area-inset-right, 0px));
   }
 
   /* The footer's top rule lines up with the content edge, like the

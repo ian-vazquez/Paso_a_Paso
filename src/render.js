@@ -138,7 +138,8 @@ export function renderCard(entry, headingLevel) {
   // Mark English blocks on a Spanish page so screen readers switch voice.
   const tagLang = textLang !== pageLang ? textLang : undefined;
 
-  const card = el('article', { className: 'card' });
+  // data-entry-id lets main.js find the same card again after a language switch.
+  const card = el('article', { className: 'card', attrs: { 'data-entry-id': entry.id } });
   card.append(el(`h${headingLevel}`, { className: 'card__title', text: entry.name }));
 
   // Deadline line. Entries without a date point to the official page instead.

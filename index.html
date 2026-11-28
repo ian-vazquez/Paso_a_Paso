@@ -2,7 +2,9 @@
 <html lang="en" data-design="c">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover lets the page use the full iPhone screen; the CSS keeps
+         content out of the notch with env(safe-area-inset-*). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!--
       Title and description are set from the i18n files by src/main.js as soon as
@@ -52,6 +54,9 @@
         </nav>
       </div>
     </header>
+    <!-- Decorative mountain ridge under the header. Kept outside the sticky
+         header so it scrolls away and the sticky bar stays one slim row. -->
+    <div class="header-ridge" aria-hidden="true"></div>
 
     <main id="main">
       <h1 data-i18n="site.title"></h1>

@@ -53,19 +53,32 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Header: sand band whose lower edge is a Franklin Mountains ridge.
+ * Header: slim sticky sand bar. Below it (not sticky) a sand strip whose
+ * lower edge is a Franklin Mountains ridge, so at the top of the page the
+ * two read as one band, and the ridge scrolls away.
  * ------------------------------------------------------------------ */
 
 [data-design='c'] .site-header {
+  background: var(--surface);
+}
+
+/* Dark cards share the header's colour, so the edge needs more weight there. */
+@media (prefers-color-scheme: dark) {
+  [data-design='c'] .site-header {
+    border-bottom-color: var(--border-strong);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+  }
+}
+
+[data-design='c'] .header-ridge {
   position: relative;
-  max-width: none;
-  padding-bottom: 2.75rem;
+  height: 2.75rem;
   background: var(--surface);
 }
 
 /* The ridge: a strip of page colour cut by an SVG mask, so the mountains
    are the shape left in the header tint. One tiny inline data URI. */
-[data-design='c'] .site-header::after {
+[data-design='c'] .header-ridge::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
@@ -74,16 +87,6 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V24l38-8 26 5 40-15 22 8 30-12 34 14 24-5 46 12 30-9 38 11 32-7 40 10v13z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V24l38-8 26 5 40-15 22 8 30-12 34 14 24-5 46 12 30-9 38 11 32-7 40 10v13z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
   pointer-events: none;
-}
-
-/* Header band is full width; its contents keep the reading measure. */
-[data-design='c'] .site-header > * {
-  max-width: calc(var(--measure) - 2rem);
-  margin-inline: auto;
-}
-
-[data-design='c'] .site-header__bar {
-  align-items: center;
 }
 
 [data-design='c'] .brand__name {
@@ -304,31 +307,6 @@
 @media (min-width: 40rem) {
   [data-design='c'] h1 {
     font-size: 2rem;
-  }
-}
-
-/* Wide screens: brand and language toggle share one row across
-   the full band, lined up with the page content below. The bar's box is
-   dropped (display: contents) so its two children join the header's grid. */
-@media (min-width: 56.25rem) {
-  [data-design='c'] .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-4) var(--space-6);
-    padding-inline: max(
-      var(--space-8),
-      calc((100% - var(--measure)) / 2 + var(--space-8))
-    );
-  }
-
-  [data-design='c'] .site-header > * {
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  [data-design='c'] .site-header__bar {
-    display: contents;
   }
 }
 
