@@ -4,7 +4,8 @@
     "tagline": "Scholarships for El Paso students",
     "trust_line": "No account. No personal info stored.",
     "meta_description": "A free list of scholarships for El Paso-area students. No account. No personal info stored.",
-    "footer_note": "Always confirm details on the scholarship's own website before you apply. Deadlines change."
+    "footer_note": "Always confirm details on the scholarship's own website before you apply. Deadlines change.",
+    "report_error": "See an error? Let us know"
   },
   "page": {
     "intro": "Scholarships El Paso-area students can apply for, soonest deadline first. Always check the official page before you apply.",
@@ -120,7 +121,9 @@
     "no_fafsa_required": "FAFSA not required",
     "no_tasfa": "Does not accept TASFA",
     "no_interview": "No interview",
-    "requirements_note": "There may be more required application steps than those listed here."
+    "requirements_note": "There may be more required application steps than those listed here.",
+    "translation_in_review": "Translation under review — see an error?",
+    "report_error": "Let us know"
   },
   "value": {
     "not_listed": "Not listed — check source",

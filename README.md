@@ -198,9 +198,10 @@ python scripts/validate.py --today 2026-10-15   # pretend it is workshop day
 ### 6. Spanish translations
 
 Claude drafts Spanish text and always leaves `translation_reviewed: false`. A
-fluent speaker reads it and flips that flag. Until then the site prefers the
-English summary over unreviewed Spanish, with a note saying so — being clear
-beats being wrong in two languages.
+fluent speaker reads it and flips that flag. Until then the Spanish page still
+shows the draft, with a "Traducción en revisión — ¿ves un error? Avísanos" note
+linking to the feedback form. Only an entry with no Spanish summary at all is
+shown in English, with a note saying so.
 
 `src/i18n/es.json` carries a `_meta` block with the same caveat for the UI
 strings. Keys starting with `_` are ignored by `src/i18n.js`.

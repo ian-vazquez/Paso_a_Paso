@@ -2,7 +2,9 @@
 <html lang="en" data-design="c">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover lets the page use the full iPhone screen; the CSS keeps
+         content out of the notch with env(safe-area-inset-*). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!--
       Title and description are set from the i18n files by src/main.js as soon as
@@ -39,11 +41,10 @@
           language is announced by screen readers via aria-pressed, and so it
           works with one tap on a phone.
 
-          Hidden for the v1 workshop release, which is English only (see
-          ENGLISH_ONLY in src/main.js). Remove the hidden attribute to bring
-          it back.
+          Shown on every build. To take Spanish off the site again, set
+          ENGLISH_ONLY to true in src/main.js, which hides this toggle.
         -->
-        <nav class="lang-toggle" aria-label="Language / Idioma" hidden>
+        <nav class="lang-toggle" aria-label="Language / Idioma">
           <button type="button" class="lang-toggle__btn" data-set-lang="en" lang="en">
             English
           </button>
@@ -53,6 +54,9 @@
         </nav>
       </div>
     </header>
+    <!-- Decorative mountain ridge under the header. Kept outside the sticky
+         header so it scrolls away and the sticky bar stays one slim row. -->
+    <div class="header-ridge" aria-hidden="true"></div>
 
     <main id="main">
       <h1 data-i18n="site.title"></h1>
@@ -73,6 +77,17 @@
 
     <footer class="site-footer">
       <p data-i18n="site.footer_note"></p>
+      <!--
+        A plain link to Ian's Google Form, nothing more: no embed, no script,
+        and nothing from this page is sent with it. The same URL is
+        REPORT_ERROR_URL in src/render.js (the per-card "under review" note).
+      -->
+      <p>
+        <a href="https://forms.gle/8bcxsvvMmJmQeHBJ7" target="_blank" rel="noopener noreferrer"
+          ><span data-i18n="site.report_error"></span
+          ><span class="visually-hidden"> (<span data-i18n="a11y.opens_new_tab"></span>)</span></a
+        >
+      </p>
       <p class="trust-line" data-i18n="site.trust_line"></p>
     </footer>
 

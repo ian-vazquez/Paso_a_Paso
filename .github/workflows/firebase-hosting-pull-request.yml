@@ -44,6 +44,7 @@ jobs:
           cache: npm
 
       - run: npm ci
+
       - run: npm run build
 
       # --- deploy to a preview channel --------------------------------------

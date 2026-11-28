@@ -15,14 +15,11 @@ import { renderOpenNow, renderOpeningSoon } from './render.js';
 import scholarships from '../data/scholarships.json';
 
 /**
- * v1 (Nov 2026 workshop) ships in English only, because there was no time to
- * review the Spanish before launch. While this is true the page always renders
- * in English, whatever the browser language or a previously saved choice, and
- * the toggle in index.html carries the hidden attribute. es.json and i18n.js
- * are untouched. To bring Spanish back: set this to false and remove `hidden`
- * from the toggle.
+ * Spanish is live (Ian, Nov 27 2026). This is the off switch: set it to true
+ * and the page always renders in English, whatever the browser language or a
+ * saved choice, and the EN/ES toggle is hidden.
  */
-const ENGLISH_ONLY = true;
+const ENGLISH_ONLY = false;
 
 /** Reflects the active language on the two toggle buttons. */
 function syncLangToggle() {
@@ -43,9 +40,57 @@ function renderLists() {
   renderOpeningSoon(document.getElementById('opening-soon-list'), openingSoon(scholarships, today));
 }
 
+/**
+ * Switching language rebuilds every card, and Spanish text is longer, so a
+ * plain re-render would leave the reader somewhere else on the page. Before
+ * switching we find the card or heading sitting at the line just under the
+ * sticky header and how far through it that line falls (say 40%). Afterwards
+ * we scroll so the same point of the same element is back on that line, even
+ * though the element is now taller or shorter.
+ */
+const ANCHOR_CANDIDATES = 'main h1, main > p, main h2, .month-heading, .card, .site-footer';
+
+function readingLine() {
+  return document.querySelector('.site-header').getBoundingClientRect().bottom;
+}
+
+function captureScrollAnchor() {
+  if (window.scrollY === 0) return null; // at the top: stay at the top
+  const line = readingLine();
+  for (const node of document.querySelectorAll(ANCHOR_CANDIDATES)) {
+    if (node.offsetParent === null) continue; // hidden (e.g. an empty section)
+    const rect = node.getBoundingClientRect();
+    if (rect.bottom > line) {
+      const fraction = rect.height ? Math.max(0, (line - rect.top) / rect.height) : 0;
+      return { node, entryId: node.dataset.entryId, fraction, offset: rect.top - line };
+    }
+  }
+  return null;
+}
+
+function restoreScrollAnchor(anchor) {
+  if (!anchor) return;
+  // Cards are rebuilt, so find the new one by entry id; headings persist.
+  const node = anchor.entryId
+    ? document.querySelector(`.card[data-entry-id="${CSS.escape(anchor.entryId)}"]`)
+    : anchor.node;
+  if (!node?.isConnected) return;
+  const rect = node.getBoundingClientRect();
+  const line = readingLine();
+  // Element started below the line: keep its gap. Otherwise keep the same
+  // proportional point of it on the line.
+  const target = anchor.offset > 0 ? line + anchor.offset : line - anchor.fraction * rect.height;
+  window.scrollBy({ top: rect.top - target, behavior: 'instant' });
+}
+
 function initLangToggle() {
   for (const button of document.querySelectorAll('[data-set-lang]')) {
-    button.addEventListener('click', () => setLang(button.dataset.setLang));
+    button.addEventListener('click', () => {
+      if (button.dataset.setLang === getLang()) return;
+      const anchor = captureScrollAnchor();
+      setLang(button.dataset.setLang); // re-renders synchronously
+      restoreScrollAnchor(anchor);
+    });
   }
   // setLang fires this, so the buttons and cards stay in sync no matter who switched.
   document.addEventListener('languagechange', () => {
@@ -55,6 +100,7 @@ function initLangToggle() {
 }
 
 function init() {
+  if (ENGLISH_ONLY) document.querySelector('.lang-toggle').hidden = true;
   initLangToggle();
   // persist: false so we never save a language the user did not choose.
   setLang(ENGLISH_ONLY ? 'en' : resolveInitialLang(), { persist: false });
