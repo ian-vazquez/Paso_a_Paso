@@ -1,37 +1,44 @@
 # Spanish review — Paso a Paso
 
-Draft Spanish by Claude, Nov 19, 2026. **Nothing here is reviewed yet**: every entry has `translation_reviewed: false`.
-Register: **tú** everywhere (CLAUDE.md open decision 9).
+Drafted by Claude (Nov 19, 2026), reviewed and corrected by Ian (Nov 27, 2026). **14 of 14** entries have `translation_reviewed: true`.
+Register: **tú** everywhere (CLAUDE.md open decision 9). Regenerated from the JSON files on Nov 27, 2026.
 
-## How to review
+## How to review new text
 
 - Read each row: English on the left, Spanish on the right. Mark the **OK?** column with ✓, or write the fix.
 - Rows marked **⚠** state an eligibility or exclusion rule (citizenship, income, age, GPA, service obligation, who can't apply).
   Check that the Spanish is **exactly as strict** as the English: no rule added, dropped or softened.
-- You can also see it in place: open the PR preview link on your phone and tap **Español**.
-  Card text there carries the note "Borrador: esta traducción aún no ha sido revisada."
+- Unreviewed Spanish is shown on the live site (CLAUDE.md section 5), with the note
+  "Traducción en revisión — ¿ves un error? Avísanos" linking to the feedback form.
 - When an entry is approved, set its `translation_reviewed` to `true` in `data/scholarships.json` (Ian only).
 
-## Choices the drafter made (please confirm or change)
+## Fixes from Ian's review (Nov 27, 2026)
+
+| # | Change | Where |
+|---|---|---|
+| 1 | "solicitud(es)" / "solicitar" → "aplicación(es)" / "aplicar" | es.json: `page.requirements_note`, `card.requirements_note`, the FAFSA/TASFA explanations; data: Burger King notes, UTEP summary, El Paso Community Foundation summary, Army ROTC notes, Hagan notes, and the FAFSA explanation in UTEP notes and Hagan requirements.other. Kept: `card.application_in_english` |
+| 2 | "calificaciones de exámenes" → "resultados de los exámenes" | Taco Bell summary and requirements.other |
+| 3 | "o bien elegir hacer la evaluación" → "o puedes elegir tomar la evaluación de Amazon" (no "eligir" found) | Amazon requirements.other |
+| 4 | "nivel de pobreza" → "línea de pobreza" | APIA summary |
+| 5 | "consulta el resumen" → "revisa el resumen" | UTEP amount_display |
+| 6 | "Una carta de recomendación sin sellar" | Hagan requirements.other: already matched, no change |
+| 7 | "el Ejército" → "el Ejército de EE. UU." (first mention) | Army ROTC summary and requirements.other |
+
+## Translation choices
 
 | Choice | What the draft does |
 |---|---|
 | Names | Scholarship, sponsor, fund and school names stay in English (e.g. "UTEP Excellence Scholarship"). |
-| FAFSA / TASFA | Kept as-is, with a short explanation in parentheses the first time it appears on a card: "FAFSA (la solicitud federal de ayuda financiera para estudiantes)", "TASFA (la solicitud de ayuda financiera estatal de Texas)". The UI flag labels carry the explanation too, since each card is read on its own. |
+| FAFSA / TASFA | Kept as-is, with a short explanation in parentheses the first time it appears on a card: "FAFSA (la aplicación federal de ayuda financiera para estudiantes)", "TASFA (la aplicación de ayuda financiera estatal de Texas)". The UI flag labels carry the explanation too, since each card is read on its own. |
 | Pell | Not mentioned anywhere in the current data or UI, so no translation was needed. |
 | Other acronyms | Same treatment for GED, SAI, SAT/ACT and IRS Form 1040, which do appear. |
 | English in parentheses | Some U.S. school terms keep the English word in parentheses so families can match it to the application: transcript, undergraduate, community college, homeschool, grants, tuition, junior/senior. |
-| "Aplicar" | Used for "apply" (common in U.S. Spanish). "Solicitar" is the more formal alternative. |
+| "Aplicar" / "aplicación" | Used for "apply" and "application" everywhere (Ian, Nov 27). One exception: the card note "La solicitud está en inglés." keeps "solicitud", so it is not confused with the site itself. |
 | GPA | "promedio (GPA)". |
 | Numbers and money | U.S. format kept ($1,000, 2.0, 30,000) so amounts match the English application. |
 | Dates | Written out in Spanish in card text ("15 de diciembre de 2026"). Times: "11:59 p. m., hora del centro (CT)". |
 | Quoted page wording | "fall 27, spring 28" (Dr. Juan Andrade Jr.) is a quote from the sponsor page, so it stays in English. |
-
-## Lines to look at closely
-
-- **amazon-future-engineer-2027 · requirements.other**: the English "a high school or college dual-credit course" can be read two ways. The draft reads it as "a high-school course or a college dual-credit course" in CS/engineering. Check against the sponsor page.
-- **burger-king-scholars-2027 · notes**: "community applications" is translated literally ("solicitudes comunitarias") with the English in parentheses, since the English doesn't define it.
-- **hispanic-scholarship-consortium-2027 · summary**: the English says "GPA 2.5 on a 4.0 scale" without "minimum", so the Spanish doesn't add "mínimo" either.
+| U.S. institutions | Generic U.S. institutions get "de EE. UU." on first mention (e.g. "el Ejército de EE. UU."). |
 
 ## Part 1 — Site text (src/i18n/es.json)
 
@@ -46,13 +53,14 @@ Register: **tú** everywhere (CLAUDE.md open decision 9).
 | `site.trust_line` (on page now) | No account. No personal info stored. | Sin cuenta. No guardamos tu información personal. | |
 | `site.meta_description` (on page now) | A free list of scholarships for El Paso-area students. No account. No personal info stored. | Una lista gratuita de becas para estudiantes del área de El Paso. Sin cuenta. No guardamos tu información personal. | |
 | `site.footer_note` (on page now) | Always confirm details on the scholarship's own website before you apply. Deadlines change. | Confirma siempre los detalles en el sitio web de la beca antes de aplicar. Las fechas límite cambian. | |
+| `site.report_error` (on page now) | See an error? Let us know | ¿Ves un error? Avísanos | |
 
 ### page
 
 | Key | English | Spanish | OK? |
 |---|---|---|---|
 | `page.intro` (on page now) | Scholarships El Paso-area students can apply for, soonest deadline first. Always check the official page before you apply. | Becas a las que pueden aplicar los estudiantes del área de El Paso, empezando por la fecha límite más próxima. Revisa siempre la página oficial antes de aplicar. | |
-| `page.requirements_note` (on page now) | We list the main requirements we confirmed. Most applications ask for more (essays, documents, recommendations), so always read the full application on the official page. | Mostramos los requisitos principales que confirmamos. La mayoría de las solicitudes piden más (ensayos, documentos, cartas de recomendación), así que lee siempre la solicitud completa en la página oficial. | |
+| `page.requirements_note` (on page now) | We list the main requirements we confirmed. Most applications ask for more (essays, documents, recommendations), so always read the full application on the official page. | Mostramos los requisitos principales que confirmamos. La mayoría de las aplicaciones piden más (ensayos, documentos, cartas de recomendación), así que lee siempre la aplicación completa en la página oficial. | |
 
 ### sections
 
@@ -91,7 +99,7 @@ Register: **tú** everywhere (CLAUDE.md open decision 9).
 | `filters.degree_type` (later) | What I plan to study | Qué pienso estudiar | |
 | `filters.no_essay` (later) | No essay required | Sin ensayo | |
 | `filters.no_citizenship` (later) | Citizenship not required | Sin requisito de ciudadanía | |
-| `filters.accepts_tasfa` (later) | Accepts TASFA | Acepta la TASFA (la solicitud de ayuda financiera estatal de Texas) | |
+| `filters.accepts_tasfa` (later) | Accepts TASFA | Acepta la TASFA (la aplicación de ayuda financiera estatal de Texas) | |
 | `filters.show_closed` (later) | Also show closed scholarships that reopen | Mostrar también becas cerradas que vuelven a abrir | |
 | `filters.reset` (later) | Clear all filters | Borrar todos los filtros | |
 
@@ -186,8 +194,8 @@ Register: **tú** everywhere (CLAUDE.md open decision 9).
 | `card.essay_required` (on page now) | Essay required | Requiere ensayo | |
 | `card.no_essay_required` (on page now) | No essay | Sin ensayo | |
 | `card.recs_needed` (on page now) | Recommendation letters: {count} | Cartas de recomendación: {count} | |
-| `card.fafsa_required` (on page now) | FAFSA required | Requiere la FAFSA (la solicitud federal de ayuda financiera para estudiantes) | |
-| `card.accepts_tasfa` (on page now) | Accepts TASFA | Acepta la TASFA (la solicitud de ayuda financiera estatal de Texas) | |
+| `card.fafsa_required` (on page now) | FAFSA required | Requiere la FAFSA (la aplicación federal de ayuda financiera para estudiantes) | |
+| `card.accepts_tasfa` (on page now) | Accepts TASFA | Acepta la TASFA (la aplicación de ayuda financiera estatal de Texas) | |
 | `card.citizenship_required` (on page now) | U.S. citizenship or residency required | Requiere ciudadanía o residencia de EE. UU. | |
 | `card.no_citizenship_required` (on page now) | No citizenship requirement | Sin requisito de ciudadanía | |
 | `card.interview` (on page now) | Interview required | Requiere entrevista | |
@@ -200,11 +208,12 @@ Register: **tú** everywhere (CLAUDE.md open decision 9).
 | `card.official_page` (on page now) | Official page | Página oficial | |
 | `card.check_dates` (on page now) | Check the official page for dates. | Consulta la página oficial para ver las fechas. | |
 | `card.institutions` (on page now) | For students at {schools} | Para estudiantes de {schools} | |
-| `card.no_fafsa_required` (on page now) | FAFSA not required | No requiere la FAFSA (la solicitud federal de ayuda financiera para estudiantes) | |
-| `card.no_tasfa` (on page now) | Does not accept TASFA | No acepta la TASFA (la solicitud de ayuda financiera estatal de Texas) | |
+| `card.no_fafsa_required` (on page now) | FAFSA not required | No requiere la FAFSA (la aplicación federal de ayuda financiera para estudiantes) | |
+| `card.no_tasfa` (on page now) | Does not accept TASFA | No acepta la TASFA (la aplicación de ayuda financiera estatal de Texas) | |
 | `card.no_interview` (on page now) | No interview | Sin entrevista | |
-| `card.requirements_note` (on page now) | There may be more required application steps than those listed here. | Puede haber más pasos obligatorios en la solicitud que los que se muestran aquí. | |
-| `card.draft_translation` (on page now) | Draft translation, not reviewed yet. | Borrador: esta traducción aún no ha sido revisada. | |
+| `card.requirements_note` (on page now) | There may be more required application steps than those listed here. | Puede haber más pasos obligatorios en la aplicación que los que se muestran aquí. | |
+| `card.translation_in_review` (on page now) | Translation under review — see an error? | Traducción en revisión — ¿ves un error? | |
+| `card.report_error` (on page now) | Let us know | Avísanos | |
 
 ### value
 
@@ -231,18 +240,18 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### Burger King Scholars (General Track)
 
-`burger-king-scholars-2027` · sponsor: Burger King Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`burger-king-scholars-2027` · sponsor: Burger King Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | amount_display | $1,000–$60,000; most awards are $1,000–$5,000 | De $1,000 a $60,000; la mayoría de los premios son de $1,000 a $5,000 | |
 | summary ⚠ | For Class of 2027 seniors living in the US with a GPA of 2.0 or higher. Awards range from $1,000 to $60,000, with most between $1,000 and $5,000. Selection weighs GPA, work experience, extracurriculars, financial need and community service. | Para estudiantes de último año (12.º grado) de la generación 2027 que viven en EE. UU. y tienen un promedio (GPA) de 2.0 o más. Los premios van de $1,000 a $60,000, y la mayoría son de entre $1,000 y $5,000. En la selección se toman en cuenta el promedio, la experiencia laboral, las actividades extracurriculares, la necesidad económica y el servicio comunitario. | |
 | requirements.other | Needs a transcript and the first two pages of the most recent IRS Form 1040. | Se necesita un expediente académico (transcript) y las dos primeras páginas del Formulario 1040 del IRS más reciente (la declaración federal de impuestos). | |
-| notes | Deadline is 11:59 PM CT on Dec 15, 2026. Only the first 30,000 community applications are reviewed. Run by Scholarship America. | La fecha límite es el 15 de diciembre de 2026 a las 11:59 p. m., hora del centro (CT). Solo se revisan las primeras 30,000 solicitudes comunitarias (community applications). La administra Scholarship America. | |
+| notes | Deadline is 11:59 PM CT on Dec 15, 2026. Only the first 30,000 community applications are reviewed. Run by Scholarship America. | La fecha límite es el 15 de diciembre de 2026 a las 11:59 p. m., hora del centro (CT). Solo se revisan las primeras 30,000 aplicaciones comunitarias (community applications). La administra Scholarship America. | |
 
 ### Regions Riding Forward Scholarship Contest
 
-`regions-riding-forward-q4-2026` · sponsor: Regions · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`regions-riding-forward-q4-2026` · sponsor: Regions · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
@@ -252,58 +261,58 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### Taco Bell Live Más Scholarship
 
-`taco-bell-live-mas-2027` · sponsor: Taco Bell Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`taco-bell-live-mas-2027` · sponsor: Taco Bell Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | amount_display | $5,000, $10,000 or $25,000 | $5,000, $10,000 o $25,000 | |
-| summary ⚠ | For ages 16–26 who are on track for a diploma or GED, or enrolled in a two-year, four-year, vocational or trade program. Awards are $5,000, $10,000 or $25,000, renewable up to 3 times. Apply with a two-minute video or a 250–500-word essay; no GPA, test scores or résumé are needed. | Para jóvenes de 16 a 26 años que van en camino a obtener su diploma o GED (el equivalente al diploma de preparatoria), o que están inscritos en un programa de dos años, de cuatro años, vocacional o técnico. Los premios son de $5,000, $10,000 o $25,000, renovables hasta 3 veces. Aplica con un video de dos minutos o un ensayo de 250 a 500 palabras; no se necesita promedio (GPA), calificaciones de exámenes ni currículum. | |
-| requirements.other | Submit a two-minute video or a 250–500-word essay. No GPA, test scores or résumé needed. | Envía un video de dos minutos o un ensayo de 250 a 500 palabras. No se necesita promedio (GPA), calificaciones de exámenes ni currículum. | |
+| summary ⚠ | For ages 16–26 who are on track for a diploma or GED, or enrolled in a two-year, four-year, vocational or trade program. Awards are $5,000, $10,000 or $25,000, renewable up to 3 times. Apply with a two-minute video or a 250–500-word essay; no GPA, test scores or résumé are needed. | Para jóvenes de 16 a 26 años que van en camino a obtener su diploma o GED (el equivalente al diploma de preparatoria), o que están inscritos en un programa de dos años, de cuatro años, vocacional o técnico. Los premios son de $5,000, $10,000 o $25,000, renovables hasta 3 veces. Aplica con un video de dos minutos o un ensayo de 250 a 500 palabras; no se necesita promedio (GPA), resultados de los exámenes ni currículum. | |
+| requirements.other | Submit a two-minute video or a 250–500-word essay. No GPA, test scores or résumé needed. | Envía un video de dos minutos o un ensayo de 250 a 500 palabras. No se necesita promedio (GPA), resultados de los exámenes ni currículum. | |
 | notes ⚠ | Open to legal residents of the 50 states or D.C., or dependent children of an active-duty U.S. service member. | Abierto a residentes legales de los 50 estados o de D.C., o a hijos e hijas dependientes de un miembro en servicio activo de las Fuerzas Armadas de EE. UU. | |
 
 ### Amazon Future Engineer Scholarship
 
-`amazon-future-engineer-2027` · sponsor: Amazon · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`amazon-future-engineer-2027` · sponsor: Amazon · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | amount_display | $10,000 per year, up to $40,000 total | $10,000 por año, hasta $40,000 en total | |
 | summary ⚠ | For U.S. high school seniors with financial need and a cumulative GPA of 2.3 or higher on a 4.0 scale who plan a bachelor's in computer science, computer engineering, data science, information systems, or electrical, automation, mechanical or industrial engineering, or a related field. $10,000 per year, up to $40,000 total. | Para estudiantes de último año de preparatoria en EE. UU. con necesidad económica y un promedio (GPA) acumulado de 2.3 o más en una escala de 4.0, que planean estudiar una licenciatura (bachelor's) en ciencias de la computación, ingeniería en computación, ciencia de datos, sistemas de información, o ingeniería eléctrica, de automatización, mecánica o industrial, o en un campo relacionado. $10,000 por año, hasta $40,000 en total. | |
-| requirements.other ⚠ | Must be currently enrolled in or have finished a high school or college dual-credit course in computer science or engineering, or opt in to Amazon's assessment instead. Must be authorized to work in the U.S. | Debes estar tomando ahora, o haber terminado, un curso de ciencias de la computación o ingeniería de preparatoria o de crédito dual universitario (dual-credit), o bien elegir hacer la evaluación de Amazon en su lugar. Debes tener autorización para trabajar en EE. UU. | |
+| requirements.other ⚠ | Must be currently enrolled in or have finished a high school or college dual-credit course in computer science or engineering, or opt in to Amazon's assessment instead. Must be authorized to work in the U.S. | Debes estar tomando ahora, o haber terminado, un curso de ciencias de la computación o ingeniería de preparatoria o de crédito dual universitario (dual-credit), o puedes elegir tomar la evaluación de Amazon en su lugar. Debes tener autorización para trabajar en EE. UU. | |
 
 ### APIA Scholars General Scholarship
 
-`apia-scholars-general-2027` · sponsor: APIA Scholars · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`apia-scholars-general-2027` · sponsor: APIA Scholars · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | amount_display | $2,500 (one year) to $20,000 (multi-year) | De $2,500 (un año) a $20,000 (varios años) | |
-| summary ⚠ | Open to all undergraduate students at U.S.-accredited colleges, with a focus on students at or below the poverty line and first-generation college students. Requires high financial need. You must be enrolling as an undergraduate (associate or bachelor's) and be a citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau. | Abierta a todos los estudiantes de pregrado (undergraduate) en universidades con acreditación de EE. UU., con enfoque en estudiantes que están en el nivel de pobreza o por debajo de él y en estudiantes de primera generación en la universidad. Requiere una alta necesidad económica. Debes estar inscribiéndote como estudiante de pregrado (grado asociado o licenciatura) y ser ciudadano, nacional o residente permanente legal de EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos. | |
+| summary ⚠ | Open to all undergraduate students at U.S.-accredited colleges, with a focus on students at or below the poverty line and first-generation college students. Requires high financial need. You must be enrolling as an undergraduate (associate or bachelor's) and be a citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau. | Abierta a todos los estudiantes de pregrado (undergraduate) en universidades con acreditación de EE. UU., con enfoque en estudiantes que están en la línea de pobreza o por debajo de ella y en estudiantes de primera generación en la universidad. Requiere una alta necesidad económica. Debes estar inscribiéndote como estudiante de pregrado (grado asociado o licenciatura) y ser ciudadano, nacional o residente permanente legal de EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos. | |
 | requirements.other ⚠ | High financial need. Citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau. | Alta necesidad económica. Ciudadano, nacional o residente permanente legal de EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos. | |
 
 ### UTEP Future Miner Scholarship Application
 
-`utep-future-miner-2027` · sponsor: UTEP · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`utep-future-miner-2027` · sponsor: UTEP · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
-| amount_display | Varies by scholarship; see the summary | Varía según la beca; consulta el resumen | |
-| summary ⚠ | One application for incoming UTEP students. Submitting it gets you considered for the UTEP Excellence Scholarship (top 25% of junior class; $2,000–$8,000 per year, renewable up to 4 years), the Presidential Scholarship (up to 10 students; full cost of attendance, including on-campus housing), and many endowed scholarships, with automatic matching. You can apply before you are admitted: the application tells you to finish your UTEP admission while you wait for results. | Una sola solicitud para estudiantes que van a entrar a UTEP. Al enviarla, se te considera para la UTEP Excellence Scholarship (estar en el 25% más alto de la clase de 11.º grado [junior class]; de $2,000 a $8,000 por año, renovable hasta 4 años), la Presidential Scholarship (hasta 10 estudiantes; el costo total de asistencia, incluida la vivienda en el campus) y muchas becas de fondos dotados (endowed scholarships), con asignación automática. Puedes aplicar antes de que te admitan: la solicitud te indica que termines tu admisión a UTEP mientras esperas los resultados. | |
+| amount_display | Varies by scholarship; see the summary | Varía según la beca; revisa el resumen | |
+| summary ⚠ | One application for incoming UTEP students. Submitting it gets you considered for the UTEP Excellence Scholarship (top 25% of junior class; $2,000–$8,000 per year, renewable up to 4 years), the Presidential Scholarship (up to 10 students; full cost of attendance, including on-campus housing), and many endowed scholarships, with automatic matching. You can apply before you are admitted: the application tells you to finish your UTEP admission while you wait for results. | Una sola aplicación para estudiantes que van a entrar a UTEP. Al enviarla, se te considera para la UTEP Excellence Scholarship (estar en el 25% más alto de la clase de 11.º grado [junior class]; de $2,000 a $8,000 por año, renovable hasta 4 años), la Presidential Scholarship (hasta 10 estudiantes; el costo total de asistencia, incluida la vivienda en el campus) y muchas becas de fondos dotados (endowed scholarships), con asignación automática. Puedes aplicar antes de que te admitan: la aplicación te indica que termines tu admisión a UTEP mientras esperas los resultados. | |
 | requirements.other ⚠ | Optional extra section for the Terry Scholarship and the Miguel A. Loya Engineering Scholarship: two essays (overcoming a challenge, and leadership), for U.S. citizens or permanent residents, due Jan 11, 2027. | Sección adicional opcional para la Terry Scholarship y la Miguel A. Loya Engineering Scholarship: dos ensayos (sobre superar un reto y sobre liderazgo), para ciudadanos o residentes permanentes de EE. UU., con fecha límite el 11 de enero de 2027. | |
-| notes | Submitting lets UTEP share your name, major, address, GPA, FAFSA information (including federal tax information) and email with scholarship donors. | Al enviarla, permites que UTEP comparta con los donantes de becas tu nombre, tu carrera, tu dirección, tu promedio (GPA), tu información de la FAFSA (la solicitud federal de ayuda financiera para estudiantes) (incluida tu información de impuestos federales) y tu correo electrónico. | |
+| notes | Submitting lets UTEP share your name, major, address, GPA, FAFSA information (including federal tax information) and email with scholarship donors. | Al enviarla, permites que UTEP comparta con los donantes de becas tu nombre, tu carrera, tu dirección, tu promedio (GPA), tu información de la FAFSA (la aplicación federal de ayuda financiera para estudiantes) (incluida tu información de impuestos federales) y tu correo electrónico. | |
 
 ### El Paso Community Foundation Scholarships
 
-`el-paso-community-foundation` · sponsor: El Paso Community Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`el-paso-community-foundation` · sponsor: El Paso Community Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
-| summary | One portal, but each fund is its own application. Funds seen so far: Makios Technology Fund (computer/technology majors), El Paso Electric, El Paso Military Officers Association memorial, El Paso in Austin, Catherine L. McPike, Joe and Halina Kallaby/SEAot Leadership Award, and Fabens High School. Each fund's Preview PDF shows its eligibility without applying. | Un solo portal, pero cada fondo tiene su propia solicitud. Fondos vistos hasta ahora: Makios Technology Fund (carreras de computación/tecnología), El Paso Electric, El Paso Military Officers Association memorial, El Paso in Austin, Catherine L. McPike, Joe and Halina Kallaby/SEAot Leadership Award y Fabens High School. El PDF de vista previa (Preview PDF) de cada fondo muestra quién es elegible sin tener que aplicar. | |
+| summary | One portal, but each fund is its own application. Funds seen so far: Makios Technology Fund (computer/technology majors), El Paso Electric, El Paso Military Officers Association memorial, El Paso in Austin, Catherine L. McPike, Joe and Halina Kallaby/SEAot Leadership Award, and Fabens High School. Each fund's Preview PDF shows its eligibility without applying. | Un solo portal, pero cada fondo tiene su propia aplicación. Fondos vistos hasta ahora: Makios Technology Fund (carreras de computación/tecnología), El Paso Electric, El Paso Military Officers Association memorial, El Paso in Austin, Catherine L. McPike, Joe and Halina Kallaby/SEAot Leadership Award y Fabens High School. El PDF de vista previa (Preview PDF) de cada fondo muestra quién es elegible sin tener que aplicar. | |
 | notes | Deadline is Feb 15, 2027, 11:59 PM CST, as shown in the logged-in portal. The public page (epcf.org) still says Jan 1–May 1 with no year; trust the portal. | La fecha límite es el 15 de febrero de 2027 a las 11:59 p. m., hora del centro (CST), como aparece en el portal después de iniciar sesión. La página pública (epcf.org) todavía dice del 1 de enero al 1 de mayo, sin año; confía en el portal. | |
 
 ### FirstLight Community Foundation Graduating Seniors Scholarship
 
-`firstlight-graduating-seniors-2027` · sponsor: FirstLight Community Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`firstlight-graduating-seniors-2027` · sponsor: FirstLight Community Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
@@ -311,17 +320,17 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### Hagan Scholarship
 
-`hagan-scholarship-2027` · sponsor: Hagan Scholarships · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`hagan-scholarship-2027` · sponsor: Hagan Scholarships · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | summary ⚠ | For U.S. high school seniors graduating this year. Household income must not have exceeded $125,000. Cannot be used at a community college, junior college, or online institution. You must work 240 hours from Jan 1 to Sep 1, 2027, and the work must be paid. You must also keep a 4-year graduation schedule. | Para estudiantes de último año de preparatoria en EE. UU. que se gradúan este año. Los ingresos del hogar no deben haber superado $125,000. No se puede usar en un colegio comunitario (community college), un junior college ni una institución en línea. Debes trabajar 240 horas del 1 de enero al 1 de septiembre de 2027, y el trabajo debe ser pagado. También debes mantener un plan para graduarte en 4 años. | |
-| requirements.other | One unsealed letter of recommendation. Finalists send the first 2 pages of the FAFSA showing the SAI. | Una carta de recomendación sin sellar. Los finalistas envían las 2 primeras páginas de la FAFSA (la solicitud federal de ayuda financiera para estudiantes) donde aparece el SAI (Student Aid Index, el índice de ayuda estudiantil). | |
-| notes ⚠ | You must apply for federal and state grants if you are eligible. | Debes solicitar las ayudas federales y estatales (grants) si eres elegible. | |
+| requirements.other | One unsealed letter of recommendation. Finalists send the first 2 pages of the FAFSA showing the SAI. | Una carta de recomendación sin sellar. Los finalistas envían las 2 primeras páginas de la FAFSA (la aplicación federal de ayuda financiera para estudiantes) donde aparece el SAI (Student Aid Index, el índice de ayuda estudiantil). | |
+| notes ⚠ | You must apply for federal and state grants if you are eligible. | Debes aplicar a las ayudas federales y estatales (grants) si eres elegible. | |
 
 ### Equitable Excellence Scholarship
 
-`equitable-excellence-2027` · sponsor: Equitable Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`equitable-excellence-2027` · sponsor: Equitable Foundation · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
@@ -331,7 +340,7 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### Dr. Juan Andrade Jr. Scholarship
 
-`dr-juan-andrade-jr-2027` · sponsor: USHLI · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`dr-juan-andrade-jr-2027` · sponsor: USHLI · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
@@ -341,7 +350,7 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### JFK Profile in Courage Essay Contest
 
-`jfk-profile-in-courage-essay-2027` · sponsor: JFK Library · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`jfk-profile-in-courage-essay-2027` · sponsor: JFK Library · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
@@ -350,18 +359,18 @@ Order on the card: amount, summary, requirements, notes. Empty English fields ha
 
 ### Army ROTC Scholarship
 
-`army-rotc-scholarship-2027` · sponsor: U.S. Army · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`army-rotc-scholarship-2027` · sponsor: U.S. Army · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|
 | amount_display | Tuition covered 100% | Cubre el 100% de la colegiatura (tuition) | |
-| summary ⚠ | Accepting this scholarship means a future service obligation of 8 years in the Army. For U.S. citizens at least 17 and under 31 years old who have a high school diploma and have taken the SAT or ACT. You must pass the Army physical fitness assessment, then the Army fitness test once your contract is complete. The scholarship can only be used at specific schools; check the official page. | Aceptar esta beca significa que tendrás una obligación de servicio de 8 años en el Ejército en el futuro. Para ciudadanos de EE. UU. de por lo menos 17 años y menores de 31 que tengan diploma de preparatoria y hayan tomado el SAT o el ACT (exámenes de admisión universitaria). Debes aprobar la evaluación de aptitud física del Ejército y, después, la prueba de aptitud física del Ejército una vez que tu contrato esté completo. La beca solo se puede usar en escuelas específicas; consulta la página oficial. | |
-| requirements.other ⚠ | Accepting the scholarship means a future service obligation of 8 years in the Army. | Aceptar la beca significa que tendrás una obligación de servicio de 8 años en el Ejército en el futuro. | |
-| notes | Multiple application rounds. The first round has passed. Next round: Jan 18, 2027. | Hay varias rondas de solicitud. La primera ronda ya pasó. Próxima ronda: 18 de enero de 2027. | |
+| summary ⚠ | Accepting this scholarship means a future service obligation of 8 years in the Army. For U.S. citizens at least 17 and under 31 years old who have a high school diploma and have taken the SAT or ACT. You must pass the Army physical fitness assessment, then the Army fitness test once your contract is complete. The scholarship can only be used at specific schools; check the official page. | Aceptar esta beca significa que tendrás una obligación de servicio de 8 años en el Ejército de EE. UU. en el futuro. Para ciudadanos de EE. UU. de por lo menos 17 años y menores de 31 que tengan diploma de preparatoria y hayan tomado el SAT o el ACT (exámenes de admisión universitaria). Debes aprobar la evaluación de aptitud física del Ejército y, después, la prueba de aptitud física del Ejército una vez que tu contrato esté completo. La beca solo se puede usar en escuelas específicas; consulta la página oficial. | |
+| requirements.other ⚠ | Accepting the scholarship means a future service obligation of 8 years in the Army. | Aceptar la beca significa que tendrás una obligación de servicio de 8 años en el Ejército de EE. UU. en el futuro. | |
+| notes | Multiple application rounds. The first round has passed. Next round: Jan 18, 2027. | Hay varias rondas de aplicación. La primera ronda ya pasó. Próxima ronda: 18 de enero de 2027. | |
 
 ### Hispanic Scholarship Consortium
 
-`hispanic-scholarship-consortium-2027` · sponsor: Hispanic Scholarship Consortium · application language: `en` (Spanish cards show "La solicitud está en inglés.")
+`hispanic-scholarship-consortium-2027` · sponsor: Hispanic Scholarship Consortium · application language: `en` (Spanish cards show "La solicitud está en inglés.") · translation: reviewed
 
 | Field | English | Spanish | OK? |
 |---|---|---|---|

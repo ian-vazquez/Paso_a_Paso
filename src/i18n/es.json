@@ -1,18 +1,19 @@
 {
   "_meta": {
-    "translation_reviewed": false,
-    "note": "DRAFT — translated by Claude, not reviewed by a fluent speaker. Register: tú (decided Nov 19 2026, CLAUDE.md open decision 9). Ian reviews and edits before Spanish goes live. Keys beginning with _ are ignored by src/i18n.js."
+    "translation_reviewed": true,
+    "note": "Drafted by Claude, reviewed and corrected by Ian (Nov 27 2026). Register: tú (CLAUDE.md open decision 9). Keys beginning with _ are ignored by src/i18n.js."
   },
   "site": {
     "title": "Becas a las que puedes aplicar",
     "tagline": "Becas para estudiantes de El Paso",
     "trust_line": "Sin cuenta. No guardamos tu información personal.",
     "meta_description": "Una lista gratuita de becas para estudiantes del área de El Paso. Sin cuenta. No guardamos tu información personal.",
-    "footer_note": "Confirma siempre los detalles en el sitio web de la beca antes de aplicar. Las fechas límite cambian."
+    "footer_note": "Confirma siempre los detalles en el sitio web de la beca antes de aplicar. Las fechas límite cambian.",
+    "report_error": "¿Ves un error? Avísanos"
   },
   "page": {
     "intro": "Becas a las que pueden aplicar los estudiantes del área de El Paso, empezando por la fecha límite más próxima. Revisa siempre la página oficial antes de aplicar.",
-    "requirements_note": "Mostramos los requisitos principales que confirmamos. La mayoría de las solicitudes piden más (ensayos, documentos, cartas de recomendación), así que lee siempre la solicitud completa en la página oficial."
+    "requirements_note": "Mostramos los requisitos principales que confirmamos. La mayoría de las aplicaciones piden más (ensayos, documentos, cartas de recomendación), así que lee siempre la aplicación completa en la página oficial."
   },
   "sections": {
     "open_now": "Abiertas ahora",
@@ -39,7 +40,7 @@
     "degree_type": "Qué pienso estudiar",
     "no_essay": "Sin ensayo",
     "no_citizenship": "Sin requisito de ciudadanía",
-    "accepts_tasfa": "Acepta la TASFA (la solicitud de ayuda financiera estatal de Texas)",
+    "accepts_tasfa": "Acepta la TASFA (la aplicación de ayuda financiera estatal de Texas)",
     "show_closed": "Mostrar también becas cerradas que vuelven a abrir",
     "reset": "Borrar todos los filtros"
   },
@@ -107,8 +108,8 @@
     "essay_required": "Requiere ensayo",
     "no_essay_required": "Sin ensayo",
     "recs_needed": "Cartas de recomendación: {count}",
-    "fafsa_required": "Requiere la FAFSA (la solicitud federal de ayuda financiera para estudiantes)",
-    "accepts_tasfa": "Acepta la TASFA (la solicitud de ayuda financiera estatal de Texas)",
+    "fafsa_required": "Requiere la FAFSA (la aplicación federal de ayuda financiera para estudiantes)",
+    "accepts_tasfa": "Acepta la TASFA (la aplicación de ayuda financiera estatal de Texas)",
     "citizenship_required": "Requiere ciudadanía o residencia de EE. UU.",
     "no_citizenship_required": "Sin requisito de ciudadanía",
     "interview": "Requiere entrevista",
@@ -121,11 +122,12 @@
     "official_page": "Página oficial",
     "check_dates": "Consulta la página oficial para ver las fechas.",
     "institutions": "Para estudiantes de {schools}",
-    "no_fafsa_required": "No requiere la FAFSA (la solicitud federal de ayuda financiera para estudiantes)",
-    "no_tasfa": "No acepta la TASFA (la solicitud de ayuda financiera estatal de Texas)",
+    "no_fafsa_required": "No requiere la FAFSA (la aplicación federal de ayuda financiera para estudiantes)",
+    "no_tasfa": "No acepta la TASFA (la aplicación de ayuda financiera estatal de Texas)",
     "no_interview": "Sin entrevista",
-    "requirements_note": "Puede haber más pasos obligatorios en la solicitud que los que se muestran aquí.",
-    "draft_translation": "Borrador: esta traducción aún no ha sido revisada."
+    "requirements_note": "Puede haber más pasos obligatorios en la aplicación que los que se muestran aquí.",
+    "translation_in_review": "Traducción en revisión — ¿ves un error?",
+    "report_error": "Avísanos"
   },
   "value": {
     "not_listed": "No especificado — consulta la fuente",
